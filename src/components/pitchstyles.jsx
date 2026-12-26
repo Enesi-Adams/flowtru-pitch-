@@ -1,6 +1,6 @@
 'use client';
 
-import styled, { css } from 'styled-components';
+import styled, { css, keyframes } from 'styled-components';
 
 export const theme = {
   colors: {
@@ -931,4 +931,100 @@ export const ContactLink = styled.a`
 export const ContactLinkIcon = styled(IconGlyph)`
   font-size: 16px;
   opacity: 0.85;
+`;
+
+const kofiShift = keyframes`
+  0%, 100% {
+    background-position: 0% 50%;
+    box-shadow:
+      0 0 0 1px rgba(216, 227, 251, 0.35),
+      0 8px 24px -4px rgba(123, 208, 255, 0.35),
+      0 0 18px rgba(233, 195, 73, 0.16);
+  }
+  50% {
+    background-position: 100% 50%;
+    box-shadow:
+      0 0 0 1px rgba(233, 195, 73, 0.55),
+      0 10px 28px -4px rgba(233, 195, 73, 0.38),
+      0 0 24px rgba(123, 208, 255, 0.25);
+  }
+`;
+
+const kofiPress = keyframes`
+  0%, 82%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  88% {
+    transform: translateY(2px) scale(0.975);
+  }
+  94% {
+    transform: translateY(-1px) scale(1.012);
+  }
+`;
+
+export const KofiDonateButton = styled.a`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 12px 18px;
+  border-radius: ${theme.radii.full};
+  border: 1px solid rgba(216, 227, 251, 0.45);
+  background: linear-gradient(
+    115deg,
+    ${theme.colors.primary} 0%,
+    ${theme.colors.tertiary} 50%,
+    ${theme.colors.secondary} 100%
+  );
+  background-size: 220% 220%;
+  color: ${theme.colors.onPrimary};
+  font-family: ${theme.fonts.body};
+  font-size: clamp(13px, 1.5vw, 14px);
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  animation: ${kofiShift} 4.2s ease-in-out infinite, ${kofiPress} 3.6s ease-in-out infinite;
+  transition:
+    transform ${theme.transitions.stateChange},
+    filter ${theme.transitions.stateChange},
+    border-color ${theme.transitions.stateChange};
+
+  &:hover {
+    animation-play-state: paused;
+    filter: brightness(1.06);
+    border-color: ${theme.colors.secondary};
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    animation: none;
+    transform: translateY(2px) scale(0.97);
+    filter: brightness(0.96);
+  }
+
+  &:focus-visible {
+    outline: 2px solid ${theme.colors.secondary};
+    outline-offset: 3px;
+  }
+
+  @media (min-width: 640px) {
+    width: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+`;
+
+export const ContactCardActions = styled.div`
+  padding-top: 4px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
 `;

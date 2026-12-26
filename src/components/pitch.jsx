@@ -71,6 +71,8 @@ import {
   OverviewGrid,
   OverviewCard,
   OverviewCardHeader,
+  KofiDonateButton,
+  ContactCardActions
   
 } from './pitchstyles';
 
@@ -900,6 +902,18 @@ export default function PitchDeck() {
                       </ContactLink>
                     </ContactRow>
                   </ContactList>
+
+                  <ContactCardActions>
+                    <KofiDonateButton
+                      href="https://ko-fi.com/enesiadams"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <IconGlyph $size="18px" aria-hidden="true">favorite</IconGlyph>
+                      <span>Support Flowtru V1 on Ko-fi</span>
+                      <IconGlyph $size="16px" aria-hidden="true">open_in_new</IconGlyph>
+                    </KofiDonateButton>
+                  </ContactCardActions>
                 </ContactGlowCard>
               </ColSpan>
             </SlideGrid12>
